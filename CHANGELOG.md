@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.6.1 — 2026-12-07
+
+- Tool reference refreshed from the live API schema.
+
 ## 1.6.0 — 2026-12-04
 
 - New tools in the skill: `list_account_subscriptions` (what an account is subscribed to)
