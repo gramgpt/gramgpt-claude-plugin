@@ -1,6 +1,6 @@
 # launch_account_op
 
-Run a bulk account operation: check, check_spamblock, reauthorize, generate_profiles, appeal_spamblock, set_2fa, reset_sessions (needs confirm: true), privacy, leave_chats, create_channels (a personal channel on each account, public and pinned by default), business_bot (connect a Telegram Business bot to each account, no Premium needed). generate_profiles, create_channels and similar operations skip accounts busy with another task and run on the rest: see `skipped_accounts` and `account_results[].busy_with` in the task result. If every account is busy, the task fails with `account_overlap`.
+Run a bulk account operation: check, check_spamblock, reauthorize, generate_profiles, appeal_spamblock, set_2fa, reset_sessions (needs confirm: true), privacy, leave_chats, create_channels (a personal channel on each account, public and pinned by default), business_bot (connect a Telegram Business bot to each account, no Premium needed). generate_profiles, create_channels and similar operations skip accounts busy with another task and run on the rest: see `skipped_accounts` and `account_results[].busy_with` in the task result. If every account is busy, the task fails with `account_overlap`. generate_profiles with `apply_to_telegram`: the same promo link in the bio on 5+ of your accounts returns 409 `MassBioShillRisk` (such batches often get frozen); pass top-level `acknowledge_shill_risk: true` to apply anyway.
 
 ## Input
 
@@ -8,10 +8,11 @@ Run a bulk account operation: check, check_spamblock, reauthorize, generate_prof
 |---|---|---|---|
 | `op` | `appeal_spamblock` \| `archive_channels` \| `business_bot` \| `check` \| `check_spamblock` \| `copy_stories` \| `create_channels` \| `create_folder` \| `delete_private_chats` \| `generate_profiles` \| `leave_chats` \| `privacy` \| `reauthorize` \| `reset_sessions` \| `set_2fa` \| `unpin_folders` \| `unpin_personal_channel` | **required** | Which operation to run. |
 | `account_ids` | integer[] | **required** | Accounts to operate on. Must belong to the caller.; min items `1` |
-| `max_concurrent` | integer |  | Accounts processed at once (worker default if omitted).; min `1` |
+| `max_concurrent` | integer |  | Accounts processed at once (worker default if omitted). Ignored by copy_stories / create_channels (pace comes from config.safe_mode) and by generate_profiles while config.safe_mode is on (default): then 1 at a time.; min `1` |
 | `tags` | string[] |  | Your labels for the task; filter with GET /tasks/?tag=.; max items `20` |
 | `external_id` | string |  | Your own id for the task; filter with GET /tasks/?external_id=.; max len `128` |
 | `confirm` | boolean |  | Required (true) for reset_sessions. WARNING: on fresh accounts imported from tdata, terminating the other sessions kills our own session too (measured: ~12% of such accounts died with 1-2 foreign sessions present). |
+| `acknowledge_shill_risk` | boolean |  | generate_profiles with apply_to_telegram: the same promo link in the bio on 5+ of your accounts fails with MassBioShillRisk (409) — such batches often get frozen. Pass true to apply anyway.; default `false` |
 
 ## config
 
