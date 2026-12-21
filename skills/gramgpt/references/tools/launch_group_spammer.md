@@ -10,7 +10,7 @@ Also takes the common launch options — `dry_run`, `skip_unavailable`, `queue_i
 |---|---|---|---|
 | `account_ids` | integer[] | **required** | Accounts to run with. Must belong to the caller.; min items `1` |
 | `targets` | string[] |  | Chats to post in (@username, link or id). |
-| `chain` | object[] |  | Message items sent in order. Item 2+ may add "pause_min"/"pause_max" (seconds, 0..600): its own pause before that item instead of inter_msg_delay_*; one bound = fixed. |
+| `chain` | object[] |  | Message items sent in order. Item 2+ may add "pause_min"/"pause_max" (seconds, 0..600): its own pause before that item instead of inter_msg_delay_*; one bound = fixed. inter_msg_delay_min/max (seconds, up to 86400): a pause over 600 s does not hold the account — it posts to other chats and sends the rest of the chain to this chat when the pause is over (e.g. greeting now, ad 2 hours later). In work_mode=time the pause must not exceed duration_minutes. |
 | `folder_links` | string[] |  | Telegram folder invite links to take chats from. |
 
 ## config

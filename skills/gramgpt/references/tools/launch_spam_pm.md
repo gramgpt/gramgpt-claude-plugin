@@ -15,7 +15,7 @@ Also takes the common launch options — `dry_run`, `skip_unavailable`, `queue_i
 
 ## config
 
-Module config. Required inside it: `send_mode` (direct\|trigger) and `chain` (list of message items; or `chain_variants`). Knobs: work_mode, max_messages, concurrent_sends, greeting (trigger mode), min_delay_seconds / max_delay_seconds / unwarmed_pace_factor, accountProtectionEnabled / accountProtectionLevel, plus the schedule and daily-plan keys below. Waiting (schedule, daily plan, followups) is bounded by the task lifetime of 48 h; a multi-day campaign is relaunched daily.
+Module config. Required inside it: `send_mode` (direct\|trigger) and `chain` (list of message items; or `chain_variants`). Knobs: work_mode, max_messages, concurrent_sends, greeting (trigger mode), min_delay_seconds / max_delay_seconds / unwarmed_pace_factor, accountProtectionEnabled / accountProtectionLevel, peerflood_pause_after (1-50, default 5) / peerflood_rest_minutes (10-1440, default 60) / peerflood_rest_return (default false: true = after that rest the account returns to this task instead of leaving it, up to 2 times per task), plus the schedule and daily-plan keys below. Waiting (schedule, daily plan, followups) is bounded by the task lifetime of 48 h; a multi-day campaign is relaunched daily.
 
 | field | type | | notes |
 |---|---|---|---|
@@ -39,7 +39,8 @@ Module config. Required inside it: `send_mode` (direct\|trigger) and `chain` (li
 | `greeting` | any |  | send_mode=trigger: the first message, sent before the chain. A chain item ({"type": "text", "text"} etc.) or plain text; a list takes its first item. |
 | `skip_already_messaged` | boolean |  | Skip targets any of your accounts already messaged (default true). |
 | `skip_contacted_days` | integer |  | Limits skip_already_messaged to the last N days; ignored when skip_already_messaged is false. |
-| `notify_on_reply` | boolean |  | Ping the owner in the GramGPT Telegram bot on a target's first reply. |
+| `notify_on_reply` | boolean |  | Ping the owner in the GramGPT Telegram bot on a target's first reply (trigger mode: also on the first reply to the chain). |
+| `notify_skip_negative` | boolean |  | With notify_on_reply: don't ping on negative replies (stop/spam/abuse); neutral and positive still ping. |
 | `delete_negative_replies` | boolean |  | Delete the dialog on the account's side when the target's first reply is negative (stop/spam/abuse); no chain is sent to them. |
 | `positive_reply_folder` | boolean |  | Put dialogs with a positive first reply into a Telegram folder. |
 | `positive_reply_folder_name` | string |  | Folder title for positive replies (default "Отклики").; max len `12` |
