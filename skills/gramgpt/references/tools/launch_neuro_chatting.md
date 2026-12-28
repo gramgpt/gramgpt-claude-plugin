@@ -27,6 +27,7 @@ Optional module tuning; extra module keys are accepted.
 | `reply_probability` | number |  | Share of messages to reply to in reaction_mode='interval'.; default `1.0`, min `0`, max `1` |
 | `keywords` | string[] |  | Substrings to match against incoming messages when reaction_mode='keywords'. |
 | `keyword_alert_only` | boolean |  | reaction_mode='keywords' only: on a match, fire a `keyword.matched` webhook (see /api/v1/webhooks/) instead of generating and sending an AI reply. Nothing is posted; chats where posting is restricted are kept.; default `false` |
+| `keyword_telegram_alert` | boolean |  | reaction_mode='keywords' only: send every match (chat, author, text, keyword, link) to the user's Telegram through the GramGPT bot. Needs Telegram connected in the profile. Replies go on as usual; add keyword_alert_only to post nothing.; default `false` |
 | `theme_matching_enabled` | boolean |  | Also match topic-related words (static dictionary + one AI call at start). false = only your keywords, no AI.; default `true` |
 | `auto_resolve_captcha` | boolean |  | Solve welcome-bot captchas after joining. Unset: on, but off with keyword_alert_only. |
 | `reply_to_pms` | boolean |  | Auto-reply to private messages.; default `false` |
